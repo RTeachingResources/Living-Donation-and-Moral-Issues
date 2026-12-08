@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Higher RMPS: Living Donors — Walk the Plank!</title>
+  <!-- Lexend: Research-backed font designed for reading fluency and dyslexia accessibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0c192c;
+      --bg-card: #16263e;
+      --bg-option: #1e3557;
+      --bg-option-hover: #2563eb;
+      --border-gold: #f59e0b;
+      --border-subtle: #475569;
+      --text-primary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-gold: #fbbf24;
+      --correct-bg: #15803d;
+      --correct-border: #4ade80;
+      --wrong-bg: #b91c1c;
+      --wrong-border: #f87171;
+      --font-family: 'Lexend', Verdana, Arial, sans-serif;
+      --letter-spacing: 0.03em;
+      --word-spacing: 0.08em;
+    }
+
+    /* High-legibility cream mode toggle for students who prefer dark text on cream */
+    body.cream-mode {
+      --bg-main: #fdfbf7;
+      --bg-card: #f3efe6;
+      --bg-option: #e7e1d3;
+      --bg-option-hover: #d6ceb9;
+      --border-gold: #b45309;
+      --border-subtle: #94a3b8;
+      --text-primary: #1e293b;
+      --text-muted: #334155;
+      --accent-gold: #b45309;
+      --correct-bg: #bbf7d0;
+      --correct-border: #15803d;
+      --wrong-bg: #fecaca;
+      --wrong-border: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Bar */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 2px solid var(--border-gold);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .accessibility-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .tool-btn:hover, .tool-btn:focus-visible {
+      border-color: var(--border-gold);
+      outline: none;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Start & End Screens */
+    .screen-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 760px;
+      margin: 1rem auto;
+      text-align: left;
+    }
+
+    .screen-card h2 {
+      color: var(--accent-gold);
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .screen-card p, .screen-card li {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .screen-card ul {
+      padding-left: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .primary-btn {
+      background-color: var(--accent-gold);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 0.9rem 1.75rem;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 50px;
+      display: inline-block;
+      transition: transform 0.1s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    /* VISUAL OCEAN & PLANK STAGE */
+    .ocean-stage {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 14px;
+      border: 2px solid var(--border-gold);
+      overflow: hidden;
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 48%, #bae6fd 72%, #0284c7 72%, #0369a1 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .sun {
+      position: absolute;
+      top: 16px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: #fde047;
+      border-radius: 50%;
+      box-shadow: 0 0 22px #fef08a;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      height: 20px;
+    }
+    .cloud-1 { top: 24px; left: 26%; width: 75px; }
+    .cloud-2 { top: 44px; left: 56%; width: 58px; opacity: 0.7; }
+
+    /* Pirate Ship Hull (Left Side) */
+    .ship-hull {
+      position: absolute;
+      bottom: 48px;
+      left: 0;
+      width: 24%;
+      height: 125px;
+      background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+      border-top: 6px solid #b45309;
+      border-right: 5px solid #451a03;
+      border-top-right-radius: 12px;
+      z-index: 3;
+    }
+
+    .ship-mast {
+      position: absolute;
+      bottom: 170px;
+      left: 10%;
+      width: 10px;
+      height: 55px;
+      background: #451a03;
+      z-index: 2;
+    }
+
+    .ship-flag {
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* The Wooden Plank */
+    .plank {
+      position: absolute;
+      bottom: 112px;
+      left: 23%;
+      width: 54%;
+      height: 15px;
+      background: repeating-linear-gradient(
+        90deg,
+        #b45309,
+        #b45309 28px,
+        #92400e 28px,
+        #92400e 30px
+      );
+      border: 2px solid #451a03;
+      border-radius: 0 4px 4px 0;
+      z-index: 4;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Step Markers along the Plank */
+    .plank-markers {
+      position: absolute;
+      bottom: 129px;
+      left: 25%;
+      width: 50%;
+      display: flex;
+      justify-content: space-between;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid #451a03;
+    }
+
+    .step-dot.danger-dot {
+      background: #ef4444;
+    }
+
+    /* Pirate Character */
+    .pirate {
+      position: absolute;
+      bottom: 126px;
+      left: 25%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 66px;
+      z-index: 5;
+      transition: left 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), bottom 0.6s ease-in, transform 0.6s ease-in, opacity 0.5s ease;
+    }
+
+    .pirate.wobble {
+      animation: pirateWobble 0.45s ease;
+    }
+
+    .pirate.splash-fall {
+      bottom: 15px !important;
+      transform: translateX(-50%) rotate(115deg) !important;
+      opacity: 0;
+    }
+
+    @keyframes pirateWobble {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(-50%) rotate(-12deg); }
+      75% { transform: translateX(-50%) rotate(12deg); }
+    }
+
+    /* Water Splash Effect */
+    .splash-burst {
+      position: absolute;
+      bottom: 52px;
+      left: 79%;
+      transform: translateX(-50%) scale(0);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(2, 132, 199, 0.92);
+      border: 2px solid #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      z-index: 8;
+      pointer-events: none;
+      transition: transform 0.25s ease;
+    }
+
+    .splash-burst.show {
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Ocean Waves */
+    .water-back {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 66px;
+      background: #0284c7;
+      z-index: 2;
+    }
+
+    .water-front {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 48px;
+      background: linear-gradient(180deg, #0369a1 0%, #075985 100%);
+      border-top: 3px solid #7dd3fc;
+      z-index: 7;
+    }
+
+    /* Circling Shark Fin in the Water */
+    .shark-container {
+      position: absolute;
+      bottom: 42px;
+      left: 62%;
+      width: 56px;
+      height: 36px;
+      z-index: 6;
+      animation: sharkPatrol 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sharkPatrol {
+      0% { left: 54%; transform: scaleX(1); }
+      49% { transform: scaleX(1); }
+      50% { left: 84%; transform: scaleX(-1); }
+      99% { transform: scaleX(-1); }
+      100% { left: 54%; transform: scaleX(1); }
+    }
+
+    /* Status Hud inside Stage */
+    .stage-hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #f8fafc;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 9;
+      border: 1px solid var(--border-gold);
+    }
+
+    /* Question & Answer Area */
+    .question-box {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .question-stem {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      text-align: left;
+    }
+
+    .stem-card {
+      background: rgba(148, 163, 184, 0.12);
+      border-left: 4px solid var(--border-gold);
+      padding: 0.65rem 0.95rem;
+      border-radius: 6px;
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+
+    .stem-card strong {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .question-prompt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .hint-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hint-btn {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .hint-btn:hover:not(:disabled) {
+      background-color: var(--bg-option-hover);
+      color: #ffffff;
+    }
+
+    .hint-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hint-display {
+      background-color: var(--bg-card);
+      border-left: 5px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      display: none;
+      font-size: 0.96rem;
+    }
+
+    .hint-display.active {
+      display: block;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .option-btn {
+      background-color: var(--bg-option);
+      color: var(--text-primary);
+      border: 2px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-family: inherit;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-height: 64px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--bg-option-hover);
+      color: #ffffff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-letter {
+      color: var(--accent-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .option-letter,
+    .option-btn.wrong .option-letter {
+      color: inherit;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: none;
+    }
+
+    .feedback-box.active {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      border-color: var(--correct-border);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: var(--wrong-border);
+    }
+
+    .feedback-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .feedback-explanation {
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      main {
+        padding: 0.85rem;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ocean-stage {
+        height: 195px;
+      }
+
+      .ship-hull {
+        height: 105px;
+      }
+
+      .ship-mast {
+        bottom: 150px;
+        height: 40px;
+      }
+
+      .plank {
+        bottom: 94px;
+      }
+
+      .plank-markers {
+        bottom: 111px;
+      }
+
+      .pirate {
+        bottom: 108px;
+        width: 42px;
+        height: 58px;
+      }
+
+      .question-prompt {
+        font-size: 1.06rem;
+      }
+
+      .screen-card {
+        padding: 1.35rem;
+        margin: 0.5rem auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Higher RMPS: Living Donors — Walk the Plank!</h1>
+      <span>Medical Ethics Revision — Keep the Captain Safe from the Shark</span>
+    </div>
+    <div class="accessibility-bar">
+      <button type="button" class="tool-btn" id="toggleSoundBtn" aria-label="Toggle sound effects">Sound: On</button>
+      <button type="button" class="tool-btn" id="toggleThemeBtn" aria-label="Switch colour theme">Cream Background</button>
+      <button type="button" class="tool-btn" id="toggleSpacingBtn" aria-label="Increase text spacing">Extra Spacing: Off</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen-card">
+      <h2>Living Donors &amp; Moral Issues: Walk the Plank!</h2>
+      <p>Practise linking <strong>Knowledge &amp; Understanding (KU)</strong> to the matching <strong>Analysis (A)</strong> on Living Donors and the moral issues arising from living donation.</p>
+      <ul>
+        <li>Answer <strong>10 randomised questions</strong> to keep your pirate captain safely on board.</li>
+        <li><strong>Correct answers</strong> keep the captain steady (and step them back toward the ship if they are out on the plank).</li>
+        <li><strong>Wrong answers</strong> push the captain one step closer to the shark—<strong>4 wrong answers</strong> and they splash into the sea!</li>
+        <li>Questions and answer letters (A, B, C, D) shuffle randomly every time you play.</li>
+      </ul>
+      <button type="button" class="primary-btn" id="startBtn">Set Sail &amp; Start Game</button>
+    </section>
+
+    <!-- ACTIVE GAME AREA -->
+    <section id="gameArea" class="hidden" aria-live="polite" style="display: flex; flex-direction: column; gap: 1.15rem;">
+      
+      <!-- VISUAL OCEAN & PLANK STAGE -->
+      <div class="ocean-stage" role="img" aria-label="Pirate standing on a wooden plank above ocean water with a circling shark fin">
+        <div class="stage-hud" id="stageHud">Steps from the edge: 4 safe steps left</div>
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+
+        <!-- Ship & Flag -->
+        <div class="ship-mast">
+          <div class="ship-flag">RMPS</div>
+        </div>
+        <div class="ship-hull"></div>
+
+        <!-- Plank & Step Markers -->
+        <div class="plank"></div>
+        <div class="plank-markers">
+          <span class="step-dot" title="Safe"></span>
+          <span class="step-dot" title="1 step out"></span>
+          <span class="step-dot" title="2 steps out"></span>
+          <span class="step-dot danger-dot" title="Edge of the plank!"></span>
+        </div>
+
+        <!-- Pirate SVG Character -->
+        <div id="pirateChar" class="pirate">
+          <svg viewBox="0 0 64 88" width="100%" height="100%" aria-hidden="true">
+            <rect x="20" y="72" width="9" height="14" rx="2" fill="#1e293b"/>
+            <rect x="35" y="72" width="9" height="14" rx="2" fill="#1e293b"/>
+            <rect x="21" y="54" width="8" height="20" fill="#334155"/>
+            <rect x="35" y="54" width="8" height="20" fill="#334155"/>
+            <path d="M16 32 L48 32 L51 58 L13 58 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="15" y="48" width="34" height="6" fill="#0f172a"/>
+            <rect x="28" y="47" width="8" height="8" rx="1" fill="#fbbf24"/>
+            <rect x="8" y="34" width="8" height="20" rx="4" fill="#dc2626"/>
+            <rect x="48" y="34" width="8" height="20" rx="4" fill="#dc2626"/>
+            <circle cx="32" cy="22" r="11" fill="#fed7aa"/>
+            <circle cx="28" cy="21" r="2.2" fill="#0f172a"/>
+            <line x1="22" y1="17" x2="42" y2="23" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="36" cy="22" r="3" fill="#0f172a"/>
+            <path d="M28 27 Q32 30 36 27" stroke="#7c2d12" stroke-width="1.8" fill="none"/>
+            <path d="M12 15 Q32 2 52 15 L48 18 L16 18 Z" fill="#1e293b"/>
+            <circle cx="32" cy="11" r="2.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+
+        <!-- Splash Badge -->
+        <div id="splashBurst" class="splash-burst">SPLASH!</div>
+
+        <!-- Water & Circling Shark -->
+        <div class="water-back"></div>
+        <div class="shark-container">
+          <svg viewBox="0 0 80 50" width="100%" height="100%" aria-hidden="true">
+            <path d="M15 48 Q32 6 58 6 Q48 28 54 48 Z" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="water-front"></div>
+      </div>
+
+      <!-- HINT & PROGRESS BAR -->
+      <div class="hint-bar">
+        <button type="button" class="hint-btn" id="hintBtn">Use Exam Clue (3 left)</button>
+        <span id="scoreTracker" style="font-weight: 700; color: var(--accent-gold);">Correct: 0 | Wrong: 0 / 4</span>
+      </div>
+
+      <div id="hintDisplay" class="hint-display"></div>
+
+      <!-- QUESTION BOX -->
+      <div class="question-box">
+        <div class="question-meta">
+          <span id="questionCounter">Question 1 of 10</span>
+          <span id="questionCategory">Living Donors &amp; Moral Issues</span>
+        </div>
+        <div id="questionContainer" class="question-stem"></div>
+      </div>
+
+      <!-- ANSWER OPTIONS -->
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <!-- FEEDBACK BOX -->
+      <div id="feedbackBox" class="feedback-box">
+        <div id="feedbackTitle" class="feedback-title"></div>
+        <p id="feedbackExplanation" class="feedback-explanation"></p>
+        <button type="button" class="primary-btn" id="nextBtn">Next Question</button>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="screen-card hidden">
+      <h2 id="endTitle">Voyage Complete!</h2>
+      <p id="endSummary"></p>
+      <p id="endScoreDetails"></p>
+      <button type="button" class="primary-btn" id="restartBtn">Play Again (New Shuffle)</button>
+    </section>
+  </main>
+
+  <script>
+    // STRICTLY SOURCED FROM: "Living Donors, the Moral Issues arising from them"
+    // Excludes all other topics, religious/non-religious responses, and meta-references.
+    const QUESTION_BANK = [
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "What is meant by a living organ donation?",
+        correct: "When a family member (usually blood related) donates one of their organs to another family member.",
+        distractors: [
+          "When a patient on life support has their organs removed while their heart is still beating.",
+          "When a person registers on an opt-out system so their organs can be recovered after death.",
+          "When an individual sells a kidney through a government foundation for a fixed payment."
+        ],
+        hint: "Focus on the family relationship between the donor and the recipient.",
+        explanation: "KU: A living organ donation is when a family member donates one of their organs to another family member. Usually the relative is blood related."
+      },
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "What is an altruistic donor?",
+        correct: "Someone who has no relationship with the patient, but becomes a donor as an act of personal generosity.",
+        distractors: [
+          "A blood-related sibling who agrees to donate only after pressure from relatives.",
+          "A doctor who agrees to perform a transplant when the risks outweigh the benefits.",
+          "A patient who joins the Organ Donor Register before turning 16."
+        ],
+        hint: "Consider donors who are not related to the patient and their reason for donating.",
+        explanation: "KU: Following changes in the law, it is now possible to be an altruistic donor. Altruistic donors have no relationship with the patient but become donors as an act of personal generosity."
+      },
+      {
+        moralIssue: "The duty to do no harm.",
+        ku: "In living donation, the donor is being deliberately mutilated through the removal of an organ, albeit with minimal personal risk and maximum benefit for the recipient.",
+        prompt: "If the Moral Issue is the duty to do no harm and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that doctors are potentially going against their Hippocratic Oath as they are choosing to remove organs from a healthy person which could cause them harm.",
+        distractors: [
+          "This implies that a living donor's life is worth less than the organ recipient's because they face unnecessary risks.",
+          "A consequence is that individuals feel they do not have autonomy over their own body due to family pressure.",
+          "This implies that living donation could save more lives because the transplant waiting list could be shortened."
+        ],
+        hint: "Connect removing an organ from a healthy person to the medical oath doctors take.",
+        explanation: "Matching A: This implies that doctors are potentially going against their Hippocratic oath as they are choosing to remove organs from a healthy person which could cause them harm."
+      },
+      {
+        moralIssue: "The duty to do no harm.",
+        ku: "Doctors are supposed to not harm their patients through the Hippocratic Oath, which includes the maxim \"primum non necere\" (\"first, do no harm\").",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "A consequence is that in some cases, physicians may refuse to participate in living organ donation when they believe that the risks for the donor outweigh the benefits.",
+        distractors: [
+          "A consequence is that there will be an element of coercion so one feels obliged rather than willing to donate.",
+          "This implies that the recipient has more to gain than the donor because their quality of life improves.",
+          "A consequence is that patients are declared brain dead before any surgical incision is made."
+        ],
+        hint: "Think about what physicians may refuse to do if the risks to the healthy donor outweigh the benefits.",
+        explanation: "Matching A: A consequence is that in some cases, physicians may refuse to participate in living organ donation when they believe that the risks for the donor outweigh the benefits."
+      },
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "What does the Hippocratic Oath maxim \"primum non necere\" mean?",
+        correct: "\"First, do no harm.\"",
+        distractors: [
+          "\"Saving a life is the highest duty.\"",
+          "\"Always respect body autonomy.\"",
+          "\"Greatest benefit for the greatest number.\""
+        ],
+        hint: "Link this Latin principle to the first moral issue of living donation.",
+        explanation: "KU: One of the most enduring principles of the Hippocratic Oath is the maxim \"primum non necere\" which means \"first, do no harm.\""
+      },
+      {
+        moralIssue: "Whether there is any pressure from the family.",
+        ku: "If you are aware that you have a matching organ for a dying relative and that only you can provide it, it places a huge moral burden on you as an individual.",
+        prompt: "If the Moral Issue is pressure from the family and that is the KU, what is the matching Analysis (A) point?",
+        correct: "A consequence of this is that it is almost inevitable that there will be an element of coercion to the extent that one might feel obliged to rather than willing to donate an organ to save a loved one.",
+        distractors: [
+          "A consequence is that physicians may refuse to participate when the risks for the donor outweigh the benefits.",
+          "This implies that doctors are going against their Hippocratic Oath by operating on a healthy person.",
+          "This implies that a living donor's life is worth less than the organ recipient's life."
+        ],
+        hint: "Look for the contrast between feeling 'obliged to' versus 'willing to' donate.",
+        explanation: "Matching A: A consequence of this is that it is almost inevitable that there will be an element of coercion to the extent that one might feel obliged to rather than willing to donate an organ to save a loved one."
+      },
+      {
+        moralIssue: "Whether there is any pressure from the family.",
+        ku: "Of the 938 living donations in England in 2018–2019, 83% were through direct donation, meaning a kidney is donated to a specific recipient known to the donor (a close family member or friend).",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "A consequence is that individuals may feel as though they don't have autonomy over their own body because they are feeling pressured to donate an organ when they may otherwise choose not to.",
+        distractors: [
+          "A consequence is that waiting lists are shortened because 83% of organs go to anonymous strangers.",
+          "This implies that doctors are deliberately mutilating donors without checking for compatibility.",
+          "This implies that the recipient bears almost all of the surgical risks during the transplant."
+        ],
+        hint: "Connect knowing the recipient personally to losing control or 'autonomy' over your own body.",
+        explanation: "Matching A: A consequence is that individuals may feel as though they don't have autonomy over their own body because they are feeling pressured to donate an organ when they may otherwise choose not to."
+      },
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "What percentage of the 938 living donations in England (2018–2019) were through direct donation to a known family member or friend?",
+        correct: "83%",
+        distractors: [
+          "33%",
+          "90%",
+          "50%"
+        ],
+        hint: "Think about the majority percentage of living kidney donations given directly to a known recipient.",
+        explanation: "KU: Of the 938 living donations that took place in England in 2018-2019, 83% of those were through direct donation, this means that a kidney is donated to a specific recipient known to the donor - a close family member or friend."
+      },
+      {
+        moralIssue: "The risk to the donor.",
+        ku: "To remove an organ or part of an organ from a live donor poses a risk to their health and disfigures their body.",
+        prompt: "If the Moral Issue is the risk to the donor and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that a living donor's life is worth less than the organ recipient as they are the ones that face a lot of unnecessary risks.",
+        distractors: [
+          "A consequence is that individuals feel obliged rather than willing to donate to a dying relative.",
+          "This implies that doctors are upholding the maxim \"primum non necere\" by removing the organ.",
+          "A consequence is that individuals lose autonomy over their own body due to family coercion."
+        ],
+        hint: "Focus on what facing 'unnecessary risks' implies about the value of the donor's life compared to the recipient's.",
+        explanation: "Matching A: This is a moral issue as it implies that a living donor's life is worth less than the organ recipient as they are the ones that face a lot of unnecessary risks."
+      },
+      {
+        moralIssue: "The risk to the donor.",
+        ku: "Living donors bear almost all of the risks, while the recipient is the primary beneficiary because of the reduced waiting time for an organ, survival, and improved health and quality of life if the transplantation is successful.",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "This implies that in a living donation situation, the recipient of the organ has more to gain than the donor as living donation could save more lives as the waiting list could be shortened.",
+        distractors: [
+          "A consequence is that physicians always refuse to carry out living donations due to the Hippocratic Oath.",
+          "This implies that 83% of living donors face coercion from close family members or friends.",
+          "A consequence is that the donor receives equal medical and health benefits from the operation."
+        ],
+        hint: "Connect the recipient being the 'primary beneficiary' to who gains more and the impact on the waiting list.",
+        explanation: "Matching A: This implies that in a living donation situation, the recipient of the organ has more to gain than the donor as living donation could save more lives as the waiting list could be shortened."
+      }
+    ];
+
+    const TOTAL_QUESTIONS = 10;
+    const MAX_PLANK_STEPS = 4; // 4th wrong step = falls into the shark water!
+    const PLANK_POSITIONS = ["25%", "41%", "57%", "73%", "79%"];
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Built-in Web Audio API Sound Effects (Zero external files needed)
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      if (type === "correct") {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.36);
+        });
+      } else if (type === "step") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.37);
+      } else if (type === "splash") {
+        const bufferSize = ctx.sampleRate * 0.7;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.22));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(750, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+
+        const bass = ctx.createOscillator();
+        const bassGain = ctx.createGain();
+        bass.type = "sine";
+        bass.frequency.setValueAtTime(95, now);
+        bass.frequency.exponentialRampToValueAtTime(42, now + 0.55);
+        bassGain.gain.setValueAtTime(0.28, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
+        bass.connect(bassGain);
+        bassGain.connect(ctx.destination);
+        bass.start(now);
+        bass.stop(now + 0.57);
+      } else if (type === "victory") {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.18, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.46);
+        });
+      }
+    }
+
+    // Game State
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let plankStep = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let hintsRemaining = 3;
+    let hintUsedThisQuestion = false;
+    let answeredCurrent = false;
+    let currentShuffledOptions = [];
+
+    // DOM Elements
+    const startScreen = document.getElementById("startScreen");
+    const gameArea = document.getElementById("gameArea");
+    const endScreen = document.getElementById("endScreen");
+
+    const pirateChar = document.getElementById("pirateChar");
+    const splashBurst = document.getElementById("splashBurst");
+    const stageHud = document.getElementById("stageHud");
+    const scoreTracker = document.getElementById("scoreTracker");
+    const hintBtn = document.getElementById("hintBtn");
+    const hintDisplay = document.getElementById("hintDisplay");
+
+    const questionCounter = document.getElementById("questionCounter");
+    const questionCategory = document.getElementById("questionCategory");
+    const questionContainer = document.getElementById("questionContainer");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackExplanation = document.getElementById("feedbackExplanation");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Unbiased Fisher-Yates Shuffle
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Top-Bar Accessibility & Sound Controls
+    document.getElementById("toggleSoundBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+      if (soundEnabled) playSound("correct");
+    });
+
+    document.getElementById("toggleThemeBtn").addEventListener("click", (e) => {
+      document.body.classList.toggle("cream-mode");
+      const isCream = document.body.classList.contains("cream-mode");
+      e.target.textContent = isCream ? "Dark Navy Background" : "Cream Background";
+    });
+
+    let extraSpacing = false;
+    document.getElementById("toggleSpacingBtn").addEventListener("click", (e) => {
+      extraSpacing = !extraSpacing;
+      document.documentElement.style.setProperty("--letter-spacing", extraSpacing ? "0.07em" : "0.03em");
+      document.documentElement.style.setProperty("--word-spacing", extraSpacing ? "0.16em" : "0.08em");
+      e.target.textContent = extraSpacing ? "Extra Spacing: On" : "Extra Spacing: Off";
+    });
+
+    function updatePiratePosition(fellIn = false) {
+      pirateChar.style.left = PLANK_POSITIONS[plankStep];
+      scoreTracker.textContent = `Correct: ${correctCount} | Wrong: ${wrongCount} / ${MAX_PLANK_STEPS}`;
+
+      const stepsLeft = MAX_PLANK_STEPS - plankStep;
+      if (fellIn) {
+        stageHud.textContent = "Overboard! The shark got the captain!";
+      } else if (plankStep === 0) {
+        stageHud.textContent = "Safe by the ship! (4 steps from the shark)";
+      } else if (stepsLeft === 1) {
+        stageHud.textContent = "DANGER! On the tip of the plank — 1 wrong answer left!";
+      } else {
+        stageHud.textContent = `On the plank: ${stepsLeft} steps from the water`;
+      }
+    }
+
+    function startGame() {
+      getAudioContext();
+      activeQuestions = shuffleArray(QUESTION_BANK).slice(0, TOTAL_QUESTIONS);
+      currentIndex = 0;
+      plankStep = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      hintsRemaining = 3;
+
+      pirateChar.classList.remove("splash-fall", "wobble");
+      splashBurst.classList.remove("show");
+
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      gameArea.classList.remove("hidden");
+
+      updatePiratePosition(false);
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answeredCurrent = false;
+      hintUsedThisQuestion = false;
+      hintDisplay.classList.remove("active");
+      hintDisplay.innerHTML = "";
+      feedbackBox.classList.remove("active", "is-correct", "is-wrong");
+
+      hintBtn.disabled = hintsRemaining <= 0;
+      hintBtn.textContent = `Use Exam Clue (${hintsRemaining} left)`;
+
+      const qObj = activeQuestions[currentIndex];
+      questionCounter.textContent = `Question ${currentIndex + 1} of ${TOTAL_QUESTIONS}`;
+      questionCategory.textContent = qObj.moralIssue ? "Skill: Match KU to Analysis (A)" : "Skill: Knowledge & Understanding (KU)";
+
+      // Render structured MI + KU + Prompt if it's an Analysis matching question, or clean prompt for KU questions
+      questionContainer.innerHTML = "";
+      if (qObj.moralIssue && qObj.ku) {
+        const miDiv = document.createElement("div");
+        miDiv.className = "stem-card";
+        miDiv.innerHTML = `<strong>Moral Issue (MI):</strong> ${qObj.moralIssue}`;
+
+        const kuDiv = document.createElement("div");
+        kuDiv.className = "stem-card";
+        kuDiv.innerHTML = `<strong>Knowledge &amp; Understanding (KU):</strong> ${qObj.ku}`;
+
+        const promptP = document.createElement("p");
+        promptP.className = "question-prompt";
+        promptP.textContent = qObj.prompt;
+
+        questionContainer.appendChild(miDiv);
+        questionContainer.appendChild(kuDiv);
+        questionContainer.appendChild(promptP);
+      } else {
+        const promptP = document.createElement("p");
+        promptP.className = "question-prompt";
+        promptP.textContent = qObj.prompt;
+        questionContainer.appendChild(promptP);
+      }
+
+      // Shuffle all 4 options so the correct answer letter varies randomly every time
+      const rawOptions = [
+        { text: qObj.correct, isCorrect: true },
+        ...qObj.distractors.map(d => ({ text: d, isCorrect: false }))
+      ];
+      currentShuffledOptions = shuffleArray(rawOptions);
+
+      optionsGrid.innerHTML = "";
+      currentShuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}:</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      hintBtn.disabled = true;
+
+      const buttons = Array.from(optionsGrid.querySelectorAll(".option-btn"));
+      buttons.forEach(b => b.disabled = true);
+
+      const chosen = currentShuffledOptions[selectedIdx];
+      const correctIdx = currentShuffledOptions.findIndex(o => o.isCorrect);
+      const qObj = activeQuestions[currentIndex];
+
+      buttons[correctIdx].classList.add("correct");
+      feedbackBox.classList.add("active");
+
+      if (chosen.isCorrect) {
+        correctCount++;
+        if (plankStep > 0) {
+          plankStep--;
+        }
+        playSound("correct");
+        updatePiratePosition(false);
+
+        feedbackBox.classList.add("is-correct");
+        feedbackTitle.textContent = plankStep === 0
+          ? "Spot on! The captain is safely back by the ship."
+          : "Correct! The captain steps back toward safety.";
+        feedbackExplanation.textContent = qObj.explanation;
+
+        const isLastQuestion = currentIndex === TOTAL_QUESTIONS - 1;
+        nextBtn.textContent = isLastQuestion ? "Finish Voyage!" : "Next Question";
+        nextBtn.onclick = () => {
+          if (isLastQuestion) {
+            playSound("victory");
+            finishGame(true);
+          } else {
+            currentIndex++;
+            loadQuestion();
+          }
+        };
+      } else {
+        buttons[selectedIdx].classList.add("wrong");
+        wrongCount++;
+        plankStep++;
+
+        pirateChar.classList.remove("wobble");
+        void pirateChar.offsetWidth;
+        pirateChar.classList.add("wobble");
+
+        feedbackBox.classList.add("is-wrong");
+        feedbackExplanation.textContent = qObj.explanation;
+
+        if (plankStep >= MAX_PLANK_STEPS) {
+          playSound("splash");
+          updatePiratePosition(true);
+          setTimeout(() => {
+            pirateChar.classList.add("splash-fall");
+            splashBurst.classList.add("show");
+          }, 300);
+
+          feedbackTitle.textContent = `Splash! Overboard! The correct answer was ${LETTERS[correctIdx]}.`;
+          nextBtn.textContent = "See Final Score";
+          nextBtn.onclick = () => finishGame(false);
+        } else {
+          playSound("step");
+          updatePiratePosition(false);
+          feedbackTitle.textContent = `Wrong! The captain takes a step closer to the shark. (Correct: ${LETTERS[correctIdx]})`;
+
+          const isLastQuestion = currentIndex === TOTAL_QUESTIONS - 1;
+          nextBtn.textContent = isLastQuestion ? "Finish Voyage!" : "Next Question";
+          nextBtn.onclick = () => {
+            if (isLastQuestion) {
+              playSound("victory");
+              finishGame(true);
+            } else {
+              currentIndex++;
+              loadQuestion();
+            }
+          };
+        }
+      }
+    }
+
+    // Exam Clue Button
+    hintBtn.addEventListener("click", () => {
+      if (hintsRemaining <= 0 || hintUsedThisQuestion || answeredCurrent) return;
+      hintsRemaining--;
+      hintUsedThisQuestion = true;
+      hintBtn.disabled = true;
+      hintBtn.textContent = `Use Exam Clue (${hintsRemaining} left)`;
+
+      const qObj = activeQuestions[currentIndex];
+      hintDisplay.innerHTML = `<strong>Exam Clue:</strong> ${qObj.hint}`;
+      hintDisplay.classList.add("active");
+    });
+
+    function finishGame(survived) {
+      gameArea.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+
+      const endTitle = document.getElementById("endTitle");
+      const endSummary = document.getElementById("endSummary");
+      const endScoreDetails = document.getElementById("endScoreDetails");
+
+      if (survived) {
+        endTitle.textContent = "Ahoy! You Saved the Captain!";
+        endSummary.textContent = `You completed all ${TOTAL_QUESTIONS} Higher RMPS questions on Living Donors without falling to the shark!`;
+        endScoreDetails.textContent = `Final Score: ${correctCount} Correct, ${wrongCount} Wrong. Play again for a new shuffled set of questions.`;
+      } else {
+        endTitle.textContent = "Walked the Plank! Shark Food!";
+        endSummary.textContent = `The captain took ${MAX_PLANK_STEPS} steps out and splashed into the sea on Question ${currentIndex + 1}.`;
+        endScoreDetails.textContent = `Final Score: ${correctCount} Correct out of ${currentIndex + 1} attempted. Review the KU & A links above and try again!`;
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startGame);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+  </script>
+</body>
+</html>
